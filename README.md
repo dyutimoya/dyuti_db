@@ -217,7 +217,7 @@ When `EncryptionConfig.enabled()` is set:
 - Every collection snapshot, incremental WAL frame, multi-collection transaction WAL record, and persisted index file is encrypted with **AES-256-GCM** using a unique 96-bit nonce and 128-bit authentication tag.
 - Every envelope binds Additional Authenticated Data (`aadContext`) to the database ID, artifact scope, and collection/sequence number, rejecting ciphertext substitution.
 - Decryption never returns plaintext before GCM authentication verification succeeds.
-- See [docs/ENCRYPTION.md](docs/ENCRYPTION.md) for envelope format and details.
+- See [doc/ENCRYPTION.md](doc/ENCRYPTION.md) for envelope format and details.
 
 ---
 
@@ -293,7 +293,7 @@ await db.transaction((tx) async {
 });
 ```
 
-Transactions are serialized under the database write lock, support read-your-own-writes, roll back completely if any exception is thrown, and use a two-phase WAL (`TX_PREPARE` -> `TX_COMMIT` -> `TX_DONE`) for crash-safe multi-collection durability. See [docs/RECOVERY.md](docs/RECOVERY.md).
+Transactions are serialized under the database write lock, support read-your-own-writes, roll back completely if any exception is thrown, and use a two-phase WAL (`TX_PREPARE` -> `TX_COMMIT` -> `TX_DONE`) for crash-safe multi-collection durability. See [doc/RECOVERY.md](doc/RECOVERY.md).
 
 ---
 
@@ -334,7 +334,7 @@ Encryption overhead (1,000 individual WAL inserts + compaction via host `python3
 
 ## Security
 
-See [docs/SECURITY.md](docs/SECURITY.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/STORAGE_FORMAT.md](docs/STORAGE_FORMAT.md) for the threat model, AAD context design, path traversal protection, and physical layout.
+See [doc/SECURITY.md](doc/SECURITY.md), [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md), and [doc/STORAGE_FORMAT.md](doc/STORAGE_FORMAT.md) for the threat model, AAD context design, path traversal protection, and physical layout.
 
 ---
 

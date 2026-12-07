@@ -12,7 +12,7 @@ Phase 8: Testing, Benchmarking, Documentation & Release Validation
 - **iOS / macOS Toolchain**: Not available on Linux host (`xcodebuild` / `swift` not present).
 
 ## Completed Features
-- [x] Phase 1: Flutter plugin project (`android`, `ios`, `example`, `test`) and full architecture/format/security/recovery documentation (`docs/`)
+- [x] Phase 1: Flutter plugin project (`android`, `ios`, `example`, `test`) and full architecture/format/security/recovery documentation (`doc/`)
 - [x] Phase 2: Storage engine, manifest management, directory layout, JSON serialization, LRU collection cache
 - [x] Phase 3: Full document CRUD (`insert`, `insertMany`, `insertManyWithIds`, `get`, `getById`, `update`, `updateMany`, `replace`, `upsert`, `delete`, `deleteIfExists`, `deleteMany`, `clear`) & validation
 - [x] Phase 4: Query engine (17 operators, nested dotted fields, `AND`/`OR` groups, sorting, offset/limit pagination, `count`, `first`, missing vs. explicit null handling)

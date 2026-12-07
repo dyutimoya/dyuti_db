@@ -1,0 +1,79 @@
+name: Deploy to pub.dev and Create Release
+
+on:
+  push:
+    branches:
+      - deploy
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  verify-and-deploy:
+    name: Verify, Publish to pub.dev & Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Python cryptography for encryption tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python cryptography dependency
+        run: python3 -m pip install --upgrade pip cryptography
+
+      - name: Install package and example dependencies
+        run: |
+          flutter pub get
+          (cd example && flutter pub get)
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test benchmark example
+
+      - name: Run static analysis
+        run: |
+          flutter analyze
+          (cd example && flutter analyze)
+
+      - name: Run tests
+        run: |
+          flutter test
+          (cd example && flutter test)
+
+      - name: Validate pub package (dry-run)
+        run: dart pub publish --dry-run
+
+      - name: Extract package version
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | head -n1 | awk '{print $2}' | tr -d '\r')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to pub.dev via OIDC
+        run: dart pub publish --force
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping release creation."
+          else
+            gh release create "$TAG" \
+              --target "${{ github.sha }}" \
+              --title "DyutiDB $TAG" \
+              --generate-notes
+          fi

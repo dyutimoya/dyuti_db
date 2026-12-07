@@ -1,7 +1,9 @@
 name: dyuti_db
 description: "An encrypted, offline-first, JSON-based document database engine for Flutter and Dart with native Android Keystore and iOS Keychain/CryptoKit security."
 version: 0.1.0
-homepage:
+homepage: https://github.com/dyutimoya/dyuti_db
+repository: https://github.com/dyutimoya/dyuti_db
+issue_tracker: https://github.com/dyutimoya/dyuti_db/issues
 
 environment:
   sdk: ^3.13.5
